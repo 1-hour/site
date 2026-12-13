@@ -5128,3 +5128,25 @@ queue:
         differentiation: 6
         keyword_demand: 7
       total: 35
+  - slug: old-ipad-wall-dashboard
+    category: automation
+    audience: 家里有闲置旧 iPad 的职场人和自制小工具爱好者
+    pain_point: 旧平板吃灰卖不了几个钱，想做信息面板又卡在常亮、供电和网页搭建上
+    topic: "Turn an old iPad into an always-on wall dashboard in 60 minutes: mount
+      it, keep it charged and awake, and display a personal daily board with
+      weather, calendar and tasks"
+    tags: ipad,dashboard,home-display,selfhosted
+    priority: P1
+    status: pending
+    _scout:
+      source: hn-front
+      original_title: "Show HN: Turning an old iPad into an always-on wall dashboard"
+      original_url: https://news.ycombinator.com/item?id=50863119
+      added_at: 2026-12-13
+      scores:
+        learnable: 8
+        audience: 7
+        structure: 8
+        differentiation: 8
+        keyword_demand: 6
+      total: 37
