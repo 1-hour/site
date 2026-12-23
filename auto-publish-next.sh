@@ -19,6 +19,7 @@ CONTENT_DIR="/Users/zoe/projects/labs.zoe.im/1hour-guide-content"
 TOPICS="$SITE_DIR/topics.yaml"
 GEN="/Users/zoe/projects/labs.zoe.im/distro/scripts/gen-1hour-tutorial.sh"
 PUBLISH="$SITE_DIR/publish.sh"
+FACT_GATE="$SITE_DIR/scripts/validate-fact-sources.py"
 
 DRY_RUN="${DRY_RUN:-false}"
 
@@ -60,6 +61,9 @@ echo "   topic: $TOPIC"
 [ -n "$AUDIENCE_VAL" ] && echo "   audience: $AUDIENCE_VAL"
 [ -n "$PAIN_VAL" ]     && echo "   pain: $PAIN_VAL"
 
+# 新稿准入：生成前就必须有真实案例/亲测依据和逐条事实来源。
+python3 "$FACT_GATE" topic "$SLUG"
+
 if [ "$DRY_RUN" = "true" ]; then
   echo "[DRY_RUN] 跳过实际生成"
   exit 0
@@ -68,6 +72,11 @@ fi
 # 1) 生成教程
 DIFFICULTY="$DIFF" AUDIENCE="$AUDIENCE_VAL" PAIN_POINT="$PAIN_VAL" \
   "$GEN" "$SLUG" "$CATEGORY" "$TOPIC" "$REF" "$NEXT_STEP" "$TAGS"
+
+# 只把 topics 中人工维护的证据并入 meta；来源不经过 LLM 生成。
+python3 "$FACT_GATE" merge "$SLUG" "$CONTENT_DIR"
+# 发布前复检正文锚点。失败时保留现场，但不改状态、不提交、不发布。
+python3 "$FACT_GATE" tutorial "$SLUG" "$CONTENT_DIR"
 
 # 2) 把 topics.yaml 中该项 status 改为 published
 python3 - <<PY

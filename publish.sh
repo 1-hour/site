@@ -15,10 +15,14 @@ set -euo pipefail
 
 SITE_DIR="/Users/zoe/projects/labs.zoe.im/1hour-guide"
 CONTENT_DIR="/Users/zoe/projects/labs.zoe.im/1hour-guide-content"
+FACT_GATE="$SITE_DIR/scripts/validate-fact-sources.py"
 
 MSG="${1:-}"
 
 cd "$CONTENT_DIR"
+
+# 防御性复检：任何新增教程都必须通过事实来源闸门才能提交或推送。
+python3 "$FACT_GATE" new "$CONTENT_DIR"
 
 # 1) 提交 content 变更
 if [ -z "$(git status --porcelain)" ]; then

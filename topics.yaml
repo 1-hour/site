@@ -1,3 +1,5 @@
+# 新 pending 选题必须附 fact_check（真实案例/亲测依据 + 逐条 claims 来源）。
+# Schema 见 content/README.md；auto-publish-next.sh 会在生成前和发布前强制校验。
 queue:
   - slug: chatgpt-content-30days
     category: ai-tools
