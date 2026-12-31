@@ -36,7 +36,7 @@ with open("$TOPICS") as f:
 for i, item in enumerate(data.get("queue", [])):
     if item.get("status") == "pending":
         item["_index"] = i
-        print(json.dumps(item, ensure_ascii=False))
+        print(json.dumps(item, ensure_ascii=False, default=str))
         sys.exit(0)
 sys.exit(1)
 PY

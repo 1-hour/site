@@ -49,6 +49,57 @@ queue:
     tags: office,excel,ai,reporting,职场
     priority: P0
     status: published
+  - slug: qwen-office-weekly-report
+    category: office
+    audience: 运营/门店管理者/需要经营汇报的职场人
+    pain_point: 有经营数据却不会核算指标、定位异常，也难在一小时内完成周报和汇报
+    topic: "1 Hour to Qwen Office Weekly Reporting: verify synthetic CSV metrics and anomalies, then create and export a one-page operating report and a five-slide presentation"
+    tags: qwen,office,data-analysis,weekly-report,ppt,ai
+    next_step: ppt-makeover
+    priority: P0
+    status: pending
+    fact_check:
+      reviewer: claude-code
+      reviewed_at: 2026-12-26
+      coverage_complete: false
+      basis:
+        type: hands_on
+        note: Draft pending an end-to-end Qwen Office run with the synthetic CSV and locally reopened exports.
+        evidence: private:me/🌐sites/1hour.guide/QA-千问办公经营周报课-2026-12-26.md
+      claims:
+        - id: document-presentation-analysis
+          type: feature
+          claim: Qwen Office describes document, presentation, and data analysis generation on its official site.
+          anchors:
+            zh: "千问办公生成文档、演示与数据分析的能力"
+          sources:
+            - url: https://qwenwork.cn/
+              accessed_at: 2026-12-26
+        - id: new-task-upload
+          type: ui
+          claim: The draft asks learners to upload the CSV in a new Qwen Office task; the actual upload path remains subject to hands-on verification.
+          anchors:
+            zh: "在千问办公的新任务中上传 `store-weekly.csv`"
+          sources:
+            - url: https://qwenwork.cn/docs/getting-started/basic-workflow
+              accessed_at: 2026-12-26
+        - id: new-member-campaign
+          type: price
+          claim: The campaign page describes a first-month Qwen Office membership gift for eligible new PC users, labeled as worth 28 yuan and subject to official rules.
+          anchors:
+            zh: "活动页标注价值 28 元；需在电脑端登录使用后，按活动规则开通。资格、到账及后续费用以官方页面为准。"
+          sources:
+            - url: https://qwenwork.cn/campaign/new-user-gift?utm_campaign=newcomer28&utm_source=rentuibang&utm_content=28newcomer2898
+              accessed_at: 2026-12-26
+          review_after: 2027-01-26
+        - id: export-availability
+          type: ui
+          claim: The draft deliberately does not promise an export button or format; learners must use the actual availability in their account and treat local reopening as the evidence.
+          anchors:
+            zh: "不要根据教程猜测按钮名称或格式；若账号没有所需权限，记录真实限制，不把在线预览当成本地导出成功。"
+          sources:
+            - url: https://qwenwork.cn/docs/getting-started/basic-workflow
+              accessed_at: 2026-12-26
   - slug: ppt-makeover
     category: office
     audience: 职场新人/产品/运营
