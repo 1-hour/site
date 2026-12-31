@@ -63,3 +63,7 @@
 ### 已部署版本
 - 1hour.guide Worker version: `9ed3c41d-c2d4-4279-9f89-da41eada9646`
 - 已部署：Editorial Learning OS 视觉升级、Design Lab、搜索/专注模式/持久化进度/成果卡片、完成碎纸片效果。
+
+### Phase 2 — 本地学习报告（已实现）
+- [x] 中英文首页按当前 challenge 版本汇总自评，支持继续学习、复制文本，不上传、不作为实测。
+- [x] Chrome 回归：安装 playwright-core 后运行 `node scripts/report.cjs https://1hour.guide`（或静态预览地址）。
