@@ -13,4 +13,4 @@
 
 1 月 1 日冷启动材料：`docs/cold-start-2027-01.md`（流量基线核查缺口、5–10 分钟测试脚本、反馈模板、X/V2EX/Reddit/Show HN 双语草稿，均仅本地）；`docs/skills-1hour-quickstart.md`（Skill 入口与可复现上手）。未发帖、未邀请、未导出私有数据。
 
-- 2027-01-01：LangChain 双语课加入本地提示词链，ALTI 分享加来源参数；待迁移旧版文章助手并复测搜索点击率。
+- 2027-01-01：LangChain 双语课加入本地提示词链，ALTI 分享加来源参数；文章助手改为离线摘录与关键词引用（不含网页抓取、模型或对话记忆），双语挑战与 Agent JSON 已构建，Python 3.12.9 / langchain-core 1.9.8 断言通过；待复测搜索点击率。
