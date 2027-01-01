@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const {spawnSync,execFileSync} = require('node:child_process');
 const assert = require('node:assert/strict');
-for (const slug of ['codex-cli-basics','claude-code-basics']) {
+for (const slug of ['git-basics','codex-cli-basics','claude-code-basics']) {
   const cwd = fs.mkdtempSync(require('node:path').join(require('node:os').tmpdir(),'guide-'));
   const write = (name,text)=>fs.writeFileSync(`${cwd}/${name}`,text);
   const git = (...args)=>execFileSync('git',args,{cwd});
@@ -13,7 +13,16 @@ for (const slug of ['codex-cli-basics','claude-code-basics']) {
     const result = spawnSync(process.execPath,['--test','verify.cjs'],{cwd,encoding:'utf8'});
     assert.equal(result.status,status,result.stdout+result.stderr);
   }
-  if(slug.startsWith('codex')) {
+  if(slug==='git-basics') {
+    git('init','-q','-b','main');
+    git('config','user.name','Test');
+    git('config','user.email','test@example.org');
+    write('notes.txt','draft\n'); git('add','notes.txt'); git('commit','-qm','draft');
+    git('switch','-qc','release'); write('notes.txt','ready\n'); git('commit','-qam','ready');
+    git('switch','-q','main'); run(1);
+    git('merge','--no-ff','release','-m','release'); run(0);
+    write('notes.txt','wrong'); run(1);
+  } else if(slug.startsWith('codex')) {
     for(const op of ['||','??']) {
       write('timer.cjs',`module.exports = minutes => minutes ${op} 30`);
       run(op==='??'?0:1);

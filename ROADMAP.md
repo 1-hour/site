@@ -70,3 +70,8 @@
 
 ### Phase 2 — 独立本地测试
 - [x] Codex CLI 计时器与 Claude Code 天气项目 .env Git 排除检查（不覆盖实时天气或历史），双语可审阅源码、Agent JSON、自评隔离。构建后运行 `node scripts/check-local.cjs` 和浏览器报告回归。
+
+### Phase 3 · 第一批
+- [x] Git 中英文隔离练习、独立合并挑战和 Agent JSON。`node scripts/check-local.cjs` 验证未合并、正确合并、工作区改错。
+- [x] 复用 roadmap 成果路径，增加 Git → Codex，按课程显示下一小时建议；构建检查两种语言的路径引用与跨路径环。无必修课程边。
+- [ ] 根据可验证进度个性化推荐；当前为静态建议，不将自评视作通过。
