@@ -67,3 +67,6 @@
 ### Phase 2 — 本地学习报告（已实现）
 - [x] 中英文首页按当前 challenge 版本汇总自评，支持继续学习、复制文本，不上传、不作为实测。
 - [x] Chrome 回归：安装 playwright-core 后运行 `node scripts/report.cjs https://1hour.guide`（或静态预览地址）。
+
+### Phase 2 — 独立本地测试
+- [x] Codex CLI 计时器与 Claude Code 天气项目 .env Git 排除检查（不覆盖实时天气或历史），双语可审阅源码、Agent JSON、自评隔离。构建后运行 `node scripts/check-local.cjs` 和浏览器报告回归。

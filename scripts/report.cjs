@@ -7,7 +7,13 @@ const assert = require('node:assert/strict');
     const page = await browser.newPage({baseURL:process.argv[2] || 'http://localhost:8129', permissions:['clipboard-read','clipboard-write']});
     page.setDefaultTimeout(8000);
     for (const slug of ['codex-cli-basics','claude-code-basics']) {
-      await page.goto(`/en/tutorials/${slug}/#challenge`);
+      for (const lang of ['zh','en']) {
+        await page.goto(`/${lang}/tutorials/${slug}/#challenge`);
+        const test = (await (await page.request.get(`/agents/${slug}.${lang}.json`)).json()).challenge.localTest;
+        await page.locator('#challenge summary').click();
+        assert.deepEqual(await page.locator('#challenge code').allTextContents(), [test.source,test.command]);
+        assert.equal(await page.locator('#challenge input:checked').count(),0);
+      }
       await page.locator('#challenge input').first().check();
     }
     for (const locale of ['zh','en']) {
