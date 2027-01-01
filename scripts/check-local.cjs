@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const {spawnSync,execFileSync} = require('node:child_process');
 const assert = require('node:assert/strict');
-for (const slug of ['git-basics','codex-cli-basics','claude-code-basics','opencode-basics','agent-skills-basics','mcp-server-basics']) {
+for (const slug of ['git-basics','codex-cli-basics','claude-code-basics','opencode-basics','agent-skills-basics','mcp-server-basics','ai-agent-development','cloudflare-workers']) {
   const cwd = fs.mkdtempSync(require('node:path').join(require('node:os').tmpdir(),'guide-'));
   const write = (name,text)=>fs.writeFileSync(`${cwd}/${name}`,text);
   const git = (...args)=>execFileSync('git',args,{cwd});
@@ -36,6 +36,21 @@ for (const slug of ['git-basics','codex-cli-basics','claude-code-basics','openco
       write('SKILL.md',skill); run(0);
       for(const word of ['name:', 'permission','Negative example']) {
         write('SKILL.md',skill.replace(word,'')); run(1);
+      }
+    }
+  } else if(['ai-agent-development','cloudflare-workers'].includes(slug)) {
+    for(const lang of ['zh','en']) {
+      const blocks=id=>fs.readFileSync(`content/tutorials/${id}/${lang}.mdx`,'utf8').split('```js\n').slice(1).map(x=>x.split('```')[0]);
+      const [policy,agent]=blocks('ai-agent-development');
+      write('policy.mjs',policy);
+      if(slug==='ai-agent-development') {
+        write('server.cjs',blocks('mcp-server-basics')[0]);
+        write('agent.cjs',agent); run(0);
+        write('agent.cjs',agent.replace('observation=result.content[0].text','observation=undefined')); run(1);
+      } else {
+        const [worker]=blocks(slug);
+        write('worker.mjs',worker); run(0);
+        write('worker.mjs',worker.replace("request.method!=='GET'",'false')); run(1);
       }
     }
   } else if(slug.startsWith('mcp')) {

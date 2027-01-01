@@ -85,3 +85,4 @@
 ### 本地工具路径 · 2027-01-01 补充验收
 - [x] OpenCode → Agent Skills → MCP Server 双语路径；六课正反例通过。Skills 仅验证模板，不代表授权审查。MCP 通过 SDK stdio 实测发现、调用、拒绝非法输入和错误实现。
 - [x] `pnpm build` 后，`deps=$(mktemp -d); npm install --prefix "$deps" @modelcontextprotocol/sdk@1.26.0 zod@3 playwright-core; export NODE_PATH="$deps/node_modules"`，执行 `node scripts/check-local.cjs` 和 `node scripts/course-smoke.cjs http://127.0.0.1:8137`（先在此端口提供 out/，本机安装 Chrome）。390/1440 双语挑战与 JSON 一致。
+- [x] MCP → AI Agent Development → Cloudflare Workers 双语实战：固定策略、真实 stdio、两轮退出、复用策略的本地 HTTP 接口；八课正反例回归。
