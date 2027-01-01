@@ -6,3 +6,5 @@
 - 5 日：初步复盘；真实观察持续至 14 日，无样本不推断留存。
 
 交接：framework 首页 GoalMap 使用已发布路径顺序，目标和可撤销跳过按设备保存；沿用 ContinueLearning 最近课程和步骤记录。跳过不写完成记录，自评不计实测。后续检查课程内推荐与首页规则一致性，分别统计自评、实测及跳过。
+
+1 月 2 日：根 pnpm build 后运行 node scripts/audit-courses.cjs；用 playwright-core + Chrome 运行 node scripts/{focus-smoke,course-smoke}.cjs（分别传站点 URL）。八课双语静态审计、390/1440 挑战展示与 Git 专注暂停/刷新/恢复/退出通过。修复 Skills 时间缺口与环境说明、Agent/Workers 长标题。
