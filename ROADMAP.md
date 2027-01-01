@@ -81,3 +81,7 @@
 - [x] 新增双语 `agent-skills-basics`：Agent Skills 规范、SKILL.md frontmatter、正反例、本地验证器、可审阅 Agent JSON 与副作用审批。
 - [ ] 构建后运行 `node scripts/check-local.cjs`、Playwright 桌面/移动回归并部署；本轮尚未验证线上。
 - 下一小时推荐：先完成 OpenCode（AI Coding），再完成 Agent Skills（AI Agents）；两课互链，均不把自评当作实测。
+
+### 本地工具路径 · 2027-01-01 补充验收
+- [x] OpenCode → Agent Skills → MCP Server 双语路径；六课正反例通过。Skills 仅验证模板，不代表授权审查。MCP 通过 SDK stdio 实测发现、调用、拒绝非法输入和错误实现。
+- [x] `pnpm build` 后，`deps=$(mktemp -d); npm install --prefix "$deps" @modelcontextprotocol/sdk@1.26.0 zod@3 playwright-core; export NODE_PATH="$deps/node_modules"`，执行 `node scripts/check-local.cjs` 和 `node scripts/course-smoke.cjs http://127.0.0.1:8137`（先在此端口提供 out/，本机安装 Chrome）。390/1440 双语挑战与 JSON 一致。
