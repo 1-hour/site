@@ -86,3 +86,9 @@
 - [x] OpenCode → Agent Skills → MCP Server 双语路径；六课正反例通过。Skills 仅验证模板，不代表授权审查。MCP 通过 SDK stdio 实测发现、调用、拒绝非法输入和错误实现。
 - [x] `pnpm build` 后，`deps=$(mktemp -d); npm install --prefix "$deps" @modelcontextprotocol/sdk@1.26.0 zod@3 playwright-core; export NODE_PATH="$deps/node_modules"`，执行 `node scripts/check-local.cjs` 和 `node scripts/course-smoke.cjs http://127.0.0.1:8137`（先在此端口提供 out/，本机安装 Chrome）。390/1440 双语挑战与 JSON 一致。
 - [x] MCP → AI Agent Development → Cloudflare Workers 双语实战：固定策略、真实 stdio、两轮退出、复用策略的本地 HTTP 接口；八课正反例回归。
+## 2027 年 1 月压缩 Sprint
+- 1 日：首页目标选择、回访继续学习、交互技能图谱、本地按路径推荐及已会跳过。
+- 2 日：回归已有 Focus Mode，逐课审计八课的操作、挑战、验收与双语一致性。
+- 3 日：隐私友好埋点、SEO 巡检与本地成果卡。
+- 4 日：准备测试招募材料和复盘模板，不对外发布。
+- 5 日：初步复盘；真实观察持续至 14 日，无样本不推断留存。
