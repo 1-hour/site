@@ -10,3 +10,5 @@
 1 月 2 日：根 pnpm build 后运行 node scripts/audit-courses.cjs；用 playwright-core + Chrome 运行 node scripts/{focus-smoke,course-smoke}.cjs（分别传站点 URL）。八课双语静态审计、390/1440 挑战展示与 Git 专注暂停/刷新/恢复/退出通过。修复 Skills 时间缺口与环境说明、Agent/Workers 长标题。
 
 1 月 3 日（提前）：首页 #report 双语自评卡及本地计数。补齐 ALTI sitemap；构建后 118 项 canonical 自指、含 x-default、无 noindex；design-lab 继续 noindex。详见 EVENTS.md。
+
+1 月 1 日冷启动材料：`docs/cold-start-2027-01.md`（流量基线核查缺口、5–10 分钟测试脚本、反馈模板、X/V2EX/Reddit/Show HN 双语草稿，均仅本地）；`docs/skills-1hour-quickstart.md`（Skill 入口与可复现上手）。未发帖、未邀请、未导出私有数据。
