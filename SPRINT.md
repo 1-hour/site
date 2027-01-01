@@ -12,3 +12,5 @@
 1 月 3 日（提前）：首页 #report 双语自评卡及本地计数。补齐 ALTI sitemap；构建后 118 项 canonical 自指、含 x-default、无 noindex；design-lab 继续 noindex。详见 EVENTS.md。
 
 1 月 1 日冷启动材料：`docs/cold-start-2027-01.md`（流量基线核查缺口、5–10 分钟测试脚本、反馈模板、X/V2EX/Reddit/Show HN 双语草稿，均仅本地）；`docs/skills-1hour-quickstart.md`（Skill 入口与可复现上手）。未发帖、未邀请、未导出私有数据。
+
+- 2027-01-01：LangChain 双语课加入本地提示词链，ALTI 分享加来源参数；待迁移旧版文章助手并复测搜索点击率。
