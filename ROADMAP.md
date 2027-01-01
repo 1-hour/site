@@ -75,3 +75,9 @@
 - [x] Git 中英文隔离练习、独立合并挑战和 Agent JSON。`node scripts/check-local.cjs` 验证未合并、正确合并、工作区改错。
 - [x] 复用 roadmap 成果路径，增加 Git → Codex，按课程显示下一小时建议；构建检查两种语言的路径引用与跨路径环。无必修课程边。
 - [ ] 根据可验证进度个性化推荐；当前为静态建议，不将自评视作通过。
+
+### 2027-01-01 · AI CLI / Agent Skills 扩展
+- [x] 新增双语 `opencode-basics`：官方文档链接、审批边界、可复现 bug、独立 `node --test` 验收、正反例与下一课。
+- [x] 新增双语 `agent-skills-basics`：Agent Skills 规范、SKILL.md frontmatter、正反例、本地验证器、可审阅 Agent JSON 与副作用审批。
+- [ ] 构建后运行 `node scripts/check-local.cjs`、Playwright 桌面/移动回归并部署；本轮尚未验证线上。
+- 下一小时推荐：先完成 OpenCode（AI Coding），再完成 Agent Skills（AI Agents）；两课互链，均不把自评当作实测。
